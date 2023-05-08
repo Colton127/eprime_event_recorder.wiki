@@ -1,0 +1,38 @@
+Finally, it’s time to import events into EEGLAB for further analysis. First, let’s briefly review just how E-Prime Event Recorder works. After configuring E-Prime with your EEG system, E-Prime tells E-Prime Event Recorder to begin recording (by sending the “STARTRECORD” command) at the same time it creates a single event within the EEG data actively being recorded. Thus, an event recorded exactly 20 seconds after E-Prime Event Recorder begins recording also occurred 20 seconds after the single event was recorded within your actual EEG data. All that we must do is select the recorded event file (saved in My Documents) and tell E-Prime Event Recorder when the event took place in the EEG data. E-Prime Event Recorder will generate an EventList that can be imported into EEGLAB. 
+
+(1) Open EEGLAB and import your recorded EEG data. Go to Edit—> Event Values. Copy the latency that the event took place. 
+
+https://user-images.githubusercontent.com/20976940/236936606-61bd6352-1087-4b40-bed2-06bfef8bed19.png
+
+ 
+Tip: If you have multiple events, it may be because you started and stopped your experiment within E-Prime without stopping EEG data recording. In this case, you’ll want to find the event latency that corresponds with the time your actual experiment took place. 
+In this example, I’m using data imported from Curry. Event recording in Curry (using the workaround in the tutorial) isn’t perfect. In this instance, Curry recorded three separate events (two within a millisecond of each other, and one toward the end of the experiment). Use the latency of the first event unless if you’re absolutely certain you forgot to stop and start recording EEG data when restarting your experiment. 
+
+
+
+
+(2) Open E-Prime Event Recorder. Navigate to the Generate Events Tab by clicking the three lines towards the top of the program (circled). Click Browse and select the “Recorded Events” file associated with the given participant EEG data. This is the file that was saved in the folder “E-Prime Event Recorder” within My Documents (See instruction 3 under Recording Events above). Under Event time in EEGLAB, specify the latency reported in EEGLAB (see above). Verify the event data under “Imported File Information”. Select Generate Events to create a text file containing the events. Save (AND BACKUP) this file alongside the participant EEG data. This file will be imported into EEGLAB. 
+
+https://user-images.githubusercontent.com/20976940/236936638-7e1896f4-a5c0-49a0-bc16-ec4aa21a3f38.png
+
+Tip: E-Prime Event Recorder can be opened on any computer, not just the computer that runs E-Prime.
+
+(3) Open the EEG data associated with the events using EEGLAB (if it is not already open). Navigate to File --> Import event info From Matlab array or ASCII file. 
+
+https://user-images.githubusercontent.com/20976940/236936671-87fb1bad-0700-4b6c-bd9d-614b86a1f602.png
+
+ 
+(4) On the Import event info window, click Browse and select the .txt event file that you generated within E-Prime Event Recorder. Copy the settings circled below exactly as they appear. Hit OK. 
+ 
+https://user-images.githubusercontent.com/20976940/236936685-13678b88-c1c2-4bb4-bba2-c5cf2a1acd9c.png
+
+
+(5) Verify the number of events within EEGLAB, ensuring the appropriate number of events were imported.
+https://user-images.githubusercontent.com/20976940/236936722-1ab578d9-8f7c-4c4d-a9dd-4c5510a17d2f.png
+
+ 
+(6) Go to Edit --> Event Values to check the imported events individually.
+https://user-images.githubusercontent.com/20976940/236936747-9318616c-2b67-467a-bead-54a42aef31f2.png
+
+ 
+Tip: Check the latency between events to ensure your timings are correct. For example, following my event “fixationOnSet1” (not pictured above) is an event “stimulusOnSet2”. The fixation appears for 1000ms, so the event “stimulusOnSet2” should occur exactly 1 second after “fixationOnSet1”. (Although it may be off by, at most, ~2ms).
