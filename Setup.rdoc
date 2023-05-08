@@ -117,7 +117,7 @@ https://user-images.githubusercontent.com/20976940/236936638-7e1896f4-a5c0-49a0-
 
 Tip: E-Prime Event Recorder can be opened on any computer, not just the computer that runs E-Prime.
 
-(3) Open the EEG data associated with the events using EEGLAB (if it is not already open). Navigate to File  Import event info  From Matlab array or ASCII file. 
+(3) Open the EEG data associated with the events using EEGLAB (if it is not already open). Navigate to File --> Import event info From Matlab array or ASCII file. 
 
 https://user-images.githubusercontent.com/20976940/236936671-87fb1bad-0700-4b6c-bd9d-614b86a1f602.png
 
@@ -131,7 +131,7 @@ https://user-images.githubusercontent.com/20976940/236936685-13678b88-c1c2-4bb4-
 https://user-images.githubusercontent.com/20976940/236936722-1ab578d9-8f7c-4c4d-a9dd-4c5510a17d2f.png
 
  
-(6) Go to Edit  Event Values to check the imported events individually.
+(6) Go to Edit --> Event Values to check the imported events individually.
 https://user-images.githubusercontent.com/20976940/236936747-9318616c-2b67-467a-bead-54a42aef31f2.png
 
  
