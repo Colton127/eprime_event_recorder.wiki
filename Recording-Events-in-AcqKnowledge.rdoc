@@ -1,0 +1,67 @@
+This tutorial assumes you have already completed the E-Prime Event Recorder setup tutorial. In this tutorial, a single event will be recorded in AcqKnowledge while EEG data is actively recording. This event will be recorded at the same millisecond E-Prime Event Recorder is instructed to begin recording events, so that events later recorded in E-Prime Event Recorder can be realigned to the onset of this single event in AcqKnowledge.
+
+There are two parts to this tutorial:
+1. Configuring E-Prime to send an event to AcqKnowledge
+2. Configuring AcqKnowledge to record the event
+
+Tip: Don’t be confused – The name of the E-Prime experiment pictured in this tutorial is Neuroscan Event Test. Rest assured, these settings apply to AcqKnowledge and only AcqKnowledge.
+ 
+= Configuring E-Prime
+(1) Open your experiment in E-Prime and navigate to Edit --> Experiment
+
+https://user-images.githubusercontent.com/20976940/236941500-2d689801-ccb2-4342-aed0-3f56fc800e38.png
+
+(2) On the Experiment Object Properties page, Select the Devices tab. Click Add. Select “ParallelPort” and hit OK.
+
+https://user-images.githubusercontent.com/20976940/236941570-06ecb590-4cf3-4c20-9e67-0f18aa8c21c3.png
+
+(3) Select the “ParallelPort” device and hit Edit.
+
+https://user-images.githubusercontent.com/20976940/236941688-88547eec-6143-40d0-b8ad-12e9144e1242.png
+
+(4) On the Edit ParallelPortDevice Properties window, set LPT to “3”. Hit OK.
+
+https://user-images.githubusercontent.com/20976940/236941743-942aaef0-2c99-43e0-b00f-9722a69d5a62.png
+
+(5) On the Experiment Object Properties window, click Apply and then OK to return to your experiment.
+
+https://user-images.githubusercontent.com/20976940/236941873-8b10adaf-777d-4bec-a7f3-c8cb4b09fdce.png
+
+ 
+(6) On your experiment, open the InLine object directly under SessionProc. (Hint: You may have renamed it to “StartRecord”). 
+ 
+https://user-images.githubusercontent.com/20976940/236941916-56b12457-2cc2-46d6-9a50-bde6400156f6.png
+
+
+
+(7) Within the InLine object (in this tutorial, StartRecord), add the following line directly before “Sleep (500)”:
+ParallelPort.WriteByte 0
+Add the following line at the end of the script after “Socket.WriteString “STARTRECORD”:
+ParallelPort.WriteByte 1
+
+https://user-images.githubusercontent.com/20976940/236942015-fc896f0d-b23b-44f4-be8f-3d5d613044c5.png
+
+The final script (pictured above) is:
+
+(({ParallelPort.WriteByte 0}))
+(({Sleep(500)}))
+(({Socket.WriteString “STARTRECORD”}))
+(({ParallelPort.WriteByte 1}))
+
+
+Here’s what is going on: E-Prime communicates with AcqKnowledge via a parallel port, which is an old interface that can transmit a total of 8 bits of information at a time (a bit is a 0 or a 1). When we use ParallelPort.WriteByte, we’re setting the state of the ParallelPort. If the ParallelPort is already “1”, setting the ParallelPort to “1” again does nothing. At the same time, if we write to the ParallelPort multiple times simultaneously, only the last write will go through. As a result, the script does this:
+
+1.	Set the ParallelPort to off state (ParallelPort.WriteByte 0)
+
+2.	Wait 500 milliseconds (Sleep (500))
+
+3.	Tell E-Prime Event Recorder to start recording (Socket.WriteString “STARTRECORD”)
+
+4.	Immediately record an event in AcqKnowledge (ParallelPort.WriteByte 1)
+
+3 and 4 occur nearly simultaneously, within a millisecond of each other, so the event recorded within AcqKnowledge aligns with the onset of recording in E-Prime Event Recorder.
+
+You’re going to want to ensure you’re actively recording data in AcqKnowledge before running your E-Prime experiment.
+ 
+= Configuring AcqKnowledge
+E-Prime will now send an event over the ParallelPort to AcqKnowledge. But AcqKnowledge must be configured to recognize and record this event.
