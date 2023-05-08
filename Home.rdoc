@@ -9,40 +9,40 @@ This tutorial covers integration of E-Prime 2.0 with E-Prime Event Recorder. Add
  
 = E-Prime Configuration
 
-1. Open your experiment in E-Prime and navigate to Edit --> Experiment
+(1) Open your experiment in E-Prime and navigate to Edit --> Experiment
 
 https://user-images.githubusercontent.com/20976940/236935819-3d07c7f1-bde5-450e-923f-b4e5af05a352.png
 
  
-2. On the Experiment Object Properties page, Select the Devices tab. Click Add.
+(2) On the Experiment Object Properties page, Select the Devices tab. Click Add.
 
 https://user-images.githubusercontent.com/20976940/236935870-1c9cb5cc-e4ea-4d40-bbaa-ae2b0c3afc8e.png
 
-3. On the Add Device screen that appears, select “Socket” and hit OK.
+(3) On the Add Device screen that appears, select “Socket” and hit OK.
 
 https://user-images.githubusercontent.com/20976940/236936089-d40831fb-16a5-46da-a283-a4b64b9a4175.png
 
 
-4. On the Devices tab, highlight the added Socket device. Click Edit to open up the Socket Edit window.
+(4) On the Devices tab, highlight the added Socket device. Click Edit to open up the Socket Edit window.
  
 https://user-images.githubusercontent.com/20976940/236936173-83517628-118d-4298-af5c-bd38624156d2.png
 
-5. On the Socket Edit window that appears, set the Port to “1337”. Hit OK to close the Socket Edit window. On the Experiment Object Properties window, click Apply and then OK to return to your experiment.
+(5) On the Socket Edit window that appears, set the Port to “1337”. Hit OK to close the Socket Edit window. On the Experiment Object Properties window, click Apply and then OK to return to your experiment.
 
 https://user-images.githubusercontent.com/20976940/236936200-4ff672bf-240c-47c4-b5bd-fcb602b0e42d.png
 
 
-6. Now you’ve added a Socket device, which enables E-Prime to communicate with E-Prime Event Recorder. The next step is to configure E-Prime to tell E-Prime Event Generator to begin event recording. With your experiment opened, ensure the Toolbox is visible by navigating to View and ensuring Toolbox is checked. 
+(6) Now you’ve added a Socket device, which enables E-Prime to communicate with E-Prime Event Recorder. The next step is to configure E-Prime to tell E-Prime Event Generator to begin event recording. With your experiment opened, ensure the Toolbox is visible by navigating to View and ensuring Toolbox is checked. 
 
 https://user-images.githubusercontent.com/20976940/236936238-57e82db0-434a-49c5-ab84-0e616f36dbd7.png
 
-7. Now we’re going to add an InLine object to our experiment. This is an object that enables us to write custom code. Simply drag the InLine object from the Toolbox and place it directly under SessionProc.
+(7) Now we’re going to add an InLine object to our experiment. This is an object that enables us to write custom code. Simply drag the InLine object from the Toolbox and place it directly under SessionProc.
 
 https://user-images.githubusercontent.com/20976940/236936273-f940242d-f032-4df1-baa2-1183adf410de.png
 
 
  
-8. Double click the InLine object under SessionProc. In the InLine window that appears, specify the following code:
+(8) Double click the InLine object under SessionProc. In the InLine window that appears, specify the following code:
 Sleep(500)
 Socket.WriteString “STARTRECORD”
 
@@ -56,22 +56,23 @@ After you’ve completed the above instructions, your E-Prime experiment will co
 
 = Creating Events
 Now that you’ve configured E-Prime to communicate with E-Prime Event Recorder, the next step is to tell E-Prime when to create events. 
-1. Open the object you wish to associate an event with and go to the object properties. In this tutorial, the object is called “Fixation” This object is a simple fixation (in this case, a black plus sign) that appears before onset of the stimulus. I am going to create an event that fires whenever this black sign appears.
+
+(1) Open the object you wish to associate an event with and go to the object properties. In this tutorial, the object is called “Fixation” This object is a simple fixation (in this case, a black plus sign) that appears before onset of the stimulus. I am going to create an event that fires whenever this black sign appears.
 
 https://user-images.githubusercontent.com/20976940/236936358-b022819f-1fdf-449c-8c6b-6c0ebf65c1fe.png
   
-2. On the object properties screen that appears, navigate to Task Events. Under Events, hit Add. I’m adding an event for “Fixation.OnsetTime”. This event will occur immediately as the fixation appears on the screen. Hit OK.
+(2) On the object properties screen that appears, navigate to Task Events. Under Events, hit Add. I’m adding an event for “Fixation.OnsetTime”. This event will occur immediately as the fixation appears on the screen. Hit OK.
 
 https://user-images.githubusercontent.com/20976940/236936388-12aa8e5e-2173-4b9b-b857-3ccbe74245e8.png
  
 Tip: Review the documentation on event types at E-STUDIO: https://support.pstnet.com/hc/en-us/articles/115015040608-E-STUDIO-Configuring-Task-Events-24789-
 
-3. Select the newly added Event (in this case, “Fixation.OnsetTime”). Under Task, click the three dot button to show the Add Task Device window. Select “Socket” and hit OK.
+(3) Select the newly added Event (in this case, “Fixation.OnsetTime”). Under Task, click the three dot button to show the Add Task Device window. Select “Socket” and hit OK.
 
 https://user-images.githubusercontent.com/20976940/236936478-82cf9888-8d70-4ba2-ae34-45758078aaa0.png
 
  
-4. Now that you’ve selected the “Socket” task device, you’ll want to configure the event like below. Ensure Action is set to “WriteString”. Set the Data Type to “String”. Specify your event name next to Custom. You’ll want to use a unique name for each event, and add a unique number at the end of each event name for later data analysis (Creating BINS in ERPLAB).
+(4) Now that you’ve selected the “Socket” task device, you’ll want to configure the event like below. Ensure Action is set to “WriteString”. Set the Data Type to “String”. Specify your event name next to Custom. You’ll want to use a unique name for each event, and add a unique number at the end of each event name for later data analysis (Creating BINS in ERPLAB).
 
 https://user-images.githubusercontent.com/20976940/236936499-b9ab9fe5-aa35-4231-8fcc-56f39ab07b1e.png
 
@@ -79,16 +80,16 @@ https://user-images.githubusercontent.com/20976940/236936499-b9ab9fe5-aa35-4231-
 = Recording Events
 Now that you’ve configured your events, it’s time to actually record events during your experiment.
 
-1. Before running your E-Prime experiment, ensure E-Prime Event Recorder is open. If you attempt to run your experiment without having E-Prime Event Recorder running, your experiment will crash. This is because E-Prime is configured to connect to E-Prime Event Recorder. If it can’t establish a connection, it will crash. As a result, you must open E-Prime Event Recorder even when you’re testing your experiment.
+(1) Before running your E-Prime experiment, ensure E-Prime Event Recorder is open. If you attempt to run your experiment without having E-Prime Event Recorder running, your experiment will crash. This is because E-Prime is configured to connect to E-Prime Event Recorder. If it can’t establish a connection, it will crash. As a result, you must open E-Prime Event Recorder even when you’re testing your experiment.
 
-2. E-Prime Event Recorder will start recording when your experiment sends the “STARTRECORD” command via the InLine script. It will stop recording when your experiment closes. Thus, E-Prime Event Recorder will automatically start and stop recording each time you start and stop your experiment. There is no further configuration required – simply keep E-Prime Event Recorder open. After an experiment ends, E-Prime Event Recorder will look like this:
+(2) E-Prime Event Recorder will start recording when your experiment sends the “STARTRECORD” command via the InLine script. It will stop recording when your experiment closes. Thus, E-Prime Event Recorder will automatically start and stop recording each time you start and stop your experiment. There is no further configuration required – simply keep E-Prime Event Recorder open. After an experiment ends, E-Prime Event Recorder will look like this:
 
 https://user-images.githubusercontent.com/20976940/236936542-88ad6b51-b5db-4752-811c-90c440185dd7.png
 
  
 NOTE: Even though the icon is green, you can still restart your E-Prime experiment to begin a new recording. The green icon indicates that recording has stopped (the experiment was closed). A new recording will begin whenever your experiment is re-opened.  
- 
-3. E-Prime Event Recorder saves a file each time you run your experiment in a folder titled “E-Prime Event Recorder” within My Documents. The name of the file is when recording began. Date Modified (under file properties) is when the last event was recorded.  
+
+(3) E-Prime Event Recorder saves a file each time you run your experiment in a folder titled “E-Prime Event Recorder” within My Documents. The name of the file is when recording began. Date Modified (under file properties) is when the last event was recorded.  
 
 https://user-images.githubusercontent.com/20976940/236936567-e679a948-79d3-4b63-a6d9-d3318405aeba.png
 
@@ -99,7 +100,7 @@ Each time you run a participant, backup this file and associate it with the reco
 = Importing Events into EEGLAB
 Finally, it’s time to import events into EEGLAB for further analysis. First, let’s briefly review just how E-Prime Event Recorder works. After configuring E-Prime with your EEG system, E-Prime tells E-Prime Event Recorder to begin recording (by sending the “STARTRECORD” command) at the same time it creates a single event within the EEG data actively being recorded. Thus, an event recorded exactly 20 seconds after E-Prime Event Recorder begins recording also occurred 20 seconds after the single event was recorded within your actual EEG data. All that we must do is select the recorded event file (saved in My Documents) and tell E-Prime Event Recorder when the event took place in the EEG data. E-Prime Event Recorder will generate an EventList that can be imported into EEGLAB. 
 
-1. Open EEGLAB and import your recorded EEG data. Go to Edit—> Event Values. Copy the latency that the event took place. 
+(1) Open EEGLAB and import your recorded EEG data. Go to Edit—> Event Values. Copy the latency that the event took place. 
 
 https://user-images.githubusercontent.com/20976940/236936606-61bd6352-1087-4b40-bed2-06bfef8bed19.png
 
@@ -110,27 +111,27 @@ In this example, I’m using data imported from Curry. Event recording in Curry 
 
 
 
-2. Open E-Prime Event Recorder. Navigate to the Generate Events Tab by clicking the three lines towards the top of the program (circled). Click Browse and select the “Recorded Events” file associated with the given participant EEG data. This is the file that was saved in the folder “E-Prime Event Recorder” within My Documents (See instruction 3 under Recording Events above). Under Event time in EEGLAB, specify the latency reported in EEGLAB (see above). Verify the event data under “Imported File Information”. Select Generate Events to create a text file containing the events. Save (AND BACKUP) this file alongside the participant EEG data. This file will be imported into EEGLAB. 
+(2) Open E-Prime Event Recorder. Navigate to the Generate Events Tab by clicking the three lines towards the top of the program (circled). Click Browse and select the “Recorded Events” file associated with the given participant EEG data. This is the file that was saved in the folder “E-Prime Event Recorder” within My Documents (See instruction 3 under Recording Events above). Under Event time in EEGLAB, specify the latency reported in EEGLAB (see above). Verify the event data under “Imported File Information”. Select Generate Events to create a text file containing the events. Save (AND BACKUP) this file alongside the participant EEG data. This file will be imported into EEGLAB. 
 
 https://user-images.githubusercontent.com/20976940/236936638-7e1896f4-a5c0-49a0-bc16-ec4aa21a3f38.png
 
 Tip: E-Prime Event Recorder can be opened on any computer, not just the computer that runs E-Prime.
 
-3. Open the EEG data associated with the events using EEGLAB (if it is not already open). Navigate to File  Import event info  From Matlab array or ASCII file. 
+(3) Open the EEG data associated with the events using EEGLAB (if it is not already open). Navigate to File  Import event info  From Matlab array or ASCII file. 
 
 https://user-images.githubusercontent.com/20976940/236936671-87fb1bad-0700-4b6c-bd9d-614b86a1f602.png
 
  
-4. On the Import event info window, click Browse and select the .txt event file that you generated within E-Prime Event Recorder. Copy the settings circled below exactly as they appear. Hit OK. 
+(4) On the Import event info window, click Browse and select the .txt event file that you generated within E-Prime Event Recorder. Copy the settings circled below exactly as they appear. Hit OK. 
  
 https://user-images.githubusercontent.com/20976940/236936685-13678b88-c1c2-4bb4-bba2-c5cf2a1acd9c.png
 
 
-5. Verify the number of events within EEGLAB, ensuring the appropriate number of events were imported.
+(5) Verify the number of events within EEGLAB, ensuring the appropriate number of events were imported.
 https://user-images.githubusercontent.com/20976940/236936722-1ab578d9-8f7c-4c4d-a9dd-4c5510a17d2f.png
 
  
-6. Go to Edit  Event Values to check the imported events individually.
+(6) Go to Edit  Event Values to check the imported events individually.
 https://user-images.githubusercontent.com/20976940/236936747-9318616c-2b67-467a-bead-54a42aef31f2.png
 
  
