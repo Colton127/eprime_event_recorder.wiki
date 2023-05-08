@@ -43,10 +43,13 @@ https://user-images.githubusercontent.com/20976940/236942015-fc896f0d-b23b-44f4-
 
 The final script (pictured above) is:
 
-(({ParallelPort.WriteByte 0}))
-(({Sleep(500)}))
-(({Socket.WriteString “STARTRECORD”}))
-(({ParallelPort.WriteByte 1}))
+ParallelPort.WriteByte 0
+
+Sleep(500)
+
+Socket.WriteString “STARTRECORD”
+
+ParallelPort.WriteByte 1
 
 
 Here’s what is going on: E-Prime communicates with AcqKnowledge via a parallel port, which is an old interface that can transmit a total of 8 bits of information at a time (a bit is a 0 or a 1). When we use ParallelPort.WriteByte, we’re setting the state of the ParallelPort. If the ParallelPort is already “1”, setting the ParallelPort to “1” again does nothing. At the same time, if we write to the ParallelPort multiple times simultaneously, only the last write will go through. As a result, the script does this:
