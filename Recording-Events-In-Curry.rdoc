@@ -33,7 +33,9 @@ https://user-images.githubusercontent.com/20976940/236939220-a0b0351d-7f30-47bf-
 
 
 (5) Within the Inlne object (in this instance, StartRecord), add the following line after “Socket.WriteString “STARTRECORD”:
+
 Serial.WriteString “STARTRECORD”
+
 https://user-images.githubusercontent.com/20976940/236939252-c2cb7db8-fe1c-4b8c-a66c-5723e685d617.png
 
 The final script (as pictured above):
