@@ -1,0 +1,63 @@
+Recording Events in Curry using E-Prime Event Recorder
+
+This tutorial assumes you have already completed the E-Prime Event Recorder setup tutorial. In this tutorial, a single event will be recorded in Curry while EEG data is actively recording. This event will be recorded at the same millisecond E-Prime Event Recorder is instructed to begin recording events, so that events later recorded in E-Prime Event Recorder can be realigned to the onset of this single event in the recorded EEG data.
+
+NuAmps amplifier has what appears to be a standard serial port, but is actually a proprietary connector. However, it’s still possible to connect a serial port to NuAmps, and to write data over the serial port, generating an event in Curry. This has a few limitations: 
+
+(1) You cannot choose the event type. 
+
+(2) Sometimes, multiple events are recorded simultaneously, one millisecond apart from each other. 
+
+These limitations make it obviously impossible to record events directly over a standard serial cord.
+
+However, all that is needed is one event placed within the recorded EEG data. This tutorial does just that – by writing a string to the serial port, an event is created in Curry virtually instantaneously. After you have completed acquiring data in Curry 7, you can obtain the exact millisecond this event was recorded. After specifying this time (displayed in EEGLAB) in E-Prime Event Recorder, the software will generate a list of events with proper timings that can be directly imported into EEGLAB.
+
+You'll need to connect your amplifier to the computer running E-Prime using a serial cord. A USB to serial port adapter can be purchased for under $20 online.
+ 
+
+= Configuring E-Prime
+(1) Open your experiment in E-Prime and navigate to Edit --> Experiment
+
+https://user-images.githubusercontent.com/20976940/236939129-7832a981-a9aa-425f-99e5-ec90135d4429.png
+
+(2) On the Experiment Object Properties page, Select the Devices tab. Click Add. Select “Serial” and hit OK.
+
+https://user-images.githubusercontent.com/20976940/236939155-81adde48-3c40-445e-a69e-676294dbdaac.png
+
+(3) Select the “Serial” device and hit Edit. You must set the COM port to whatever port your computer assigns the serial port. You can figure out the correct port number within device manager or by typing "mode" within command prompt. On this computer, the serial port was assigned to COM port 7.
+
+https://user-images.githubusercontent.com/20976940/236939182-09cd79aa-5ab3-4dfc-859f-fd95cd9bb5cb.png
+
+(4) On your experiment, open the InLine object directly under SessionProc. (Hint: You may have renamed it to “StartRecord”). 
+https://user-images.githubusercontent.com/20976940/236939220-a0b0351d-7f30-47bf-a996-0ea6ba7fcbff.png
+
+
+(5) Within the Inlne object (in this instance, StartRecord), add the following line after “Socket.WriteString “STARTRECORD”:
+Serial.WriteString “STARTRECORD”
+https://user-images.githubusercontent.com/20976940/236939252-c2cb7db8-fe1c-4b8c-a66c-5723e685d617.png
+
+The final script (as pictured above):
+
+Sleep(500)
+
+Socket.WriteString “STARTRECORD”
+
+Serial.WriteString “STARTRECORD”
+
+= How it works
+
+Here’s what is going on: E-Prime communicates with NuAmps via a serial port, which is an old interface that can transmit a total of 1 bit of information at a time (a bit is a 0 or a 1). But the port on NuAmps isn’t an actual serial port – it just uses a serial port cord.
+
+As a result, the script does this:
+
+1.	Wait 500 milliseconds (Sleep (500))
+
+2.	Tell E-Prime Event Recorder to start recording (Socket.WriteString “STARTRECORD”)
+
+3.	Immediately record an event in Curry (Serial.WriteString “STARTRECORD”)
+
+2 and 3 occur nearly simultaneously, within a millisecond of each other, so the event recorded within Curry aligns with the onset of recording in E-Prime Event Recorder.
+
+You’re going to want to ensure you’re actively recording data in Curry before running your E-Prime experiment.
+ 
+
